@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages From Us - Wendy</title>
+<style>
+    /* Global */
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background-color: #000;
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+        padding-top: 60px; /* space for sticky navbar */
+    }
+
+    header {
+        padding: 20px;
+        border-bottom: 3px solid #FFD700;
+    }
+    header h1 {
+        font-size: 2.5rem;
+        color: #FFD700;
+        letter-spacing: 2px;
+        margin: 0;
+    }
+
+    /* Navigation */
+    .site-nav {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        background: rgba(0,0,0,0.8);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid #FFD700;
+        flex-wrap: wrap;
+    }
+    .site-nav a {
+        color: #FFD700;
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+    .site-nav a:hover, .site-nav a.active {
+        background-color: #FFD700;
+        color: #000;
+    }
+
+    /* Wall */
+    .wall {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+        gap: 20px;
+    }
+    .message {
+        width: 200px;
+        min-height: 120px;
+        padding: 15px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        color: #000;
+        font-weight: bold;
+        position: relative;
+        text-align: left;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    .msg1 { background-color: #FF4D4D; }
+    .msg2 { background-color: #FFB84D; }
+    .msg3 { background-color: #4DFF88; }
+    .msg4 { background-color: #4DB8FF; }
+    .msg5 { background-color: #B84DFF; }
+    .msg6 { background-color: #FFD700; }
+    .msg7 { background-color: #FF66B2; }    
+
+    .message:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 8px 15px rgba(255,255,255,0.3);
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.85);
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-content {
+        background-color: #FFD700;
+        color: #000;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 90%;
+        font-size: 1.2rem;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        cursor: default;
+    }
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 1.5rem;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    /* Voice Widget */
+    #voiceWidget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 260px;
+        padding: 10px;
+        background-color: #1a1a1a;
+        border: 2px solid #FFD700;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 9999;
+        cursor: move;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        color: #FFD700;
+        font-family: 'Arial', sans-serif;
+    }
+    #voiceWidget .album-art {
+        width: 50px;
+        height: 50px;
+        border-radius: 5px;
+        background-image: url('https://via.placeholder.com/50');
+        background-size: cover;
+        background-position: center;
+    }
+    #voiceWidget .track-info { flex: 1; text-align: left; }
+    #voiceWidget .track-title { font-weight: bold; font-size: 1rem; }
+    #voiceWidget .track-artist { font-size: 0.8rem; color: #e6c200; }
+    #voiceWidget #playBtn {
+        border: none;
+        background-color: #FFD700;
+        color: #000;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: transform 0.2s, background-color 0.3s;
+    }
+    #voiceWidget #playBtn:hover { transform: scale(1.05); background-color: #e6c200; }
+    #voiceWidget .progress-container { position: absolute; bottom: 0; left: 0; width: 100%; height: 5px; background-color: #333; border-radius: 0 0 10px 10px; overflow: hidden; }
+    #voiceWidget #progressBar { height: 100%; width: 0%; background-color: #FFD700; }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+        .message { width: 90%; }
+        #voiceWidget { width: 90%; right: 5%; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Messages From Us</h1>
+</header>
+
+<nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html">🏠 Home</a>
+    <a href="message%20wall.html" class="active" aria-current="page">📝 Messages</a>
+    <a href="gallery.html">📸 Gallery</a>
+</nav>
+
+<section class="wall">
+    <div class="message msg1" onclick="openModal(this)">
+       Happy happy birthday Mi loviii, you’re nothing but a blessing to my life and everyone around you. I’ll always love your resilience, feistiness and crazy shenanigans, you’re the big sister I never had. I love you so much and may God bless you my love!!!
+HAPPY BIRTHDAY ONCE AGAIN MY FAVORITE GBEMI🌺
+~Adwoa 🌝
+    </div>
+    <div class="message msg2" onclick="openModal(this)">Happy Birthday from Glover(don't mind him)</div>
+    <div class="message msg3" onclick="openModal(this)">Dear Wendy, I’m so proud of the amazing person you are. You've grown into such a beautiful, strong woman and i'm honoured to have you in my life- Esther</div>
+    <div class="message msg4" onclick="openModal(this)">Dear Wendy, on your special day, I just want to tell you how amazing you are.You are the best friend anyone could ever ask for and i look forward to our friendship lasting forever and ever. - Ella</div>
+    <div class="message msg6" onclick="openModal(this)">“As iron sharpens iron, so one person sharpens another.” Proverbs 27:17 NIV</div>
+    <div class="message msg7" onclick="openModal(this)">Oquaye Happy Birthdayyyyy 🥳🥳 we thank God for preserving your life, 20 years no be joke! 
+I pray that as you enter this new age that God favours you considerably and that he grants you the desires of your heart we thank God for your life 🥹. Looking back and remembering how you used to disturb me everyday now look at you you’ve clocked twenty We thank God 🤣🙌
+Love you and Miss you and hope that wherever life takes you that even if we don’t talk all the time we’ll still consider each other as friends🫶🏾🫶🏾 Happy Birthday once more 🙏🏾 Miss youuu 💕- Gisele
+</div>
+<!-- Modal -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <p id="modalText"></p>
+    </div>
+</div>
+
+<!-- Voice Widget -->
+<div id="voiceWidget">
+    <div class="album-art" aria-hidden="true"></div>
+    <div class="track-info">
+        <div class="track-title">Happy Birthday Wendy!</div>
+        <div class="track-artist">From All of Us</div>
+    </div>
+    <button id="playBtn" aria-pressed="false" aria-label="Play audio">Play</button>
+    <div class="progress-container" id="progressContainer">
+        <div id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    </div>
+    <audio id="audio" preload="metadata">
+        <source src="audio.m4a" type="audio/mp4">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+</div>
+
+<script>
+    // Modal
+    function openModal(elem){
+        document.getElementById('modalText').innerHTML = elem.innerHTML;
+        document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){
+        document.getElementById('modal').style.display = 'none';
+    }
+    window.addEventListener('click', e => { if(e.target == document.getElementById('modal')) closeModal(); });
+
+    // Voice Widget
+    (function(){
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+        if(!audio||!playBtn||!progressBar||!progressContainer) return;
+
+        function togglePlay(){
+            if(audio.paused){
+                audio.play().then(()=>{ playBtn.textContent='Pause'; playBtn.setAttribute('aria-pressed','true'); }).catch(e=>console.error(e));
+            } else { audio.pause(); playBtn.textContent='Play'; playBtn.setAttribute('aria-pressed','false'); }
+        }
+        playBtn.addEventListener('click', togglePlay);
+
+        audio.addEventListener('timeupdate',()=>{
+            const progress = (audio.currentTime/audio.duration)*100;
+            progressBar.style.width = progress+'%';
+            progressBar.setAttribute('aria-valuenow',Math.round(progress));
+        });
+
+        function seekAudio(e){
+            const rect = progressContainer.getBoundingClientRect();
+            const clickX = (e.clientX||0) - rect.left;
+            const newTime = (clickX/rect.width)*audio.duration;
+            if(!isNaN(newTime)) audio.currentTime = Math.max(0, Math.min(audio.duration,newTime));
+        }
+        progressContainer.addEventListener('click', seekAudio);
+        progressContainer.addEventListener('touchstart', seekAudio);
+    })();
+</script>
+
+</body>
+</html>
